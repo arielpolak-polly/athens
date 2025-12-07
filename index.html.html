@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Athens Family Map – Marousi & Highlights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 0.5rem 1rem;
+      background: #004b87;
+      color: #fff;
+      text-align: center;
+    }
+    #map {
+      width: 100%;
+      height: calc(100vh - 60px);
+    }
+    .leaflet-popup-content {
+      text-align: right;
+      direction: rtl;
+      font-size: 0.9rem;
+    }
+    .popup-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .popup-link {
+      display: inline-block;
+      margin-top: 0.35rem;
+      color: #004b87;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0; font-size:1.1rem;">
+      Athens Family Map – Home in Marousi & Main Attractions
+    </h1>
+  </header>
+
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    // Home in Marousi – rough coordinates (you can tweak slightly if needed)
+    const homeLatLng = [38.0415, 23.8035];
+
+    // Create map
+    const map = L.map("map").setView(homeLatLng, 12);
+
+    // Base map – Carto Voyager (English labels)
+    L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+      {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
+      }
+    ).addTo(map);
+
+    // Icons
+    const homeIcon = L.icon({
+      iconUrl:
+        "https://cdn.jsdelivr.net/gh/pointhi/leaflet-color-markers@master/img/marker-icon-red.png",
+      shadowUrl:
+        "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41],
+    });
+
+    const poiIcon = L.icon({
+      iconUrl:
+        "https://cdn.jsdelivr.net/gh/pointhi/leaflet-color-markers@master/img/marker-icon-blue.png",
+      shadowUrl:
+        "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41],
+    });
+
+    // Home marker
+    L.marker(homeLatLng, { icon: homeIcon })
+      .addTo(map)
+      .bindPopup(
+        '<div class="popup-title">Our apartment in Marousi</div>' +
+          "<div>Starting point for all our days in Athens. Easy access to metro and taxis.</div>"
+      );
+
+    // Points of interest
+    const spots = [
+      {
+        name: "Athens Olympic Museum",
+        coords: [38.0342, 23.8107],
+        desc: "Modern and interactive museum about the history of the Olympic Games – perfect for sports‑loving kids.",
+        url: "https://athensolympicmuseum.org/en/",
+      },
+      {
+        name: "Playmobil Fun Park (Kifisia)",
+        coords: [38.10182, 23.80635],
+        desc: "Indoor Playmobil world with themed play areas (including Greek mythology) – great for a rainy or cold day.",
+        url: "https://playmobil-funpark.gr",
+      },
+      {
+        name: "Hellenic Children’s Museum",
+        coords: [37.9717, 23.7392],
+        desc: "Hands‑on museum for kids with experiments, mini supermarket, kitchen and more – learn by playing.",
+        url: "https://www.athensmuseums.net/museum.php?id=16&lang=en",
+      },
+      {
+        name: "Acropolis Museum",
+        coords: [37.968, 23.7285],
+        desc: "Modern museum with great views to the Acropolis and a dedicated kids area (Acropolis Museum Kids).",
+        url: "https://www.theacropolismuseum.gr/en",
+      },
+      {
+        name: "Acropolis & Parthenon",
+        coords: [37.9715, 23.7257],
+        desc: "The most famous site in Athens. Combine with Greek myths stories and amazing city views.",
+        url: "https://hhticket.gr/",
+      },
+      {
+        name: "Panathenaic Stadium",
+        coords: [37.9681, 23.741],
+        desc: "Historic Olympic stadium. You can run on the track and play your own family Olympic Games.",
+        url: "https://www.panathenaicstadium.gr/en/",
+      },
+      {
+        name: "Technopolis – The Christmas Factory",
+        coords: [37.9787, 23.7103],
+        desc: "Christmas‑themed park with rides, lights and food stalls – perfect for a festive winter evening.",
+        url: "https://thechristmasfactory.gr/",
+      },
+      {
+        name: "SNFCC – Stavros Niarchos Center",
+        coords: [37.9391, 23.6943],
+        desc: "Modern cultural center with a big park, winter activities and beautiful night lighting.",
+        url: "https://www.snfcc.org/en",
+      },
+      {
+        name: "Plaka",
+        coords: [37.972, 23.7345],
+        desc: "Old town neighborhood with narrow streets, shops and tavernas – easy and fun walking with kids.",
+        url: "https://www.thisisathens.org/neighbourhoods/plaka",
+      },
+      {
+        name: "Monastiraki Square & Flea Market",
+        coords: [37.9763, 23.7258],
+        desc: "Lively square with street stalls, souvenirs, snacks and ice‑cream – great energy for the whole family.",
+        url: "https://www.thisisathens.org/neighbourhoods/monastiraki",
+      },
+      {
+        name: "Ermou Street (Shopping)",
+        coords: [37.9777, 23.7266],
+        desc: "Main pedestrian shopping street between Syntagma and Monastiraki – good for a shopping & walking day.",
+        url: "https://www.thisisathens.org/itineraries/shopping-athens",
+      },
+      {
+        name: "National Garden of Athens",
+        coords: [37.9724, 23.7374],
+        desc: "Green park in the city center – perfect place for the boys to run and play after museums.",
+        url: "https://www.thisisathens.org/attractions/national-garden-athens",
+      },
+    ];
+
+    spots.forEach((spot) => {
+      const popupHtml =
+        '<div class="popup-title">' +
+        spot.name +
+        "</div>" +
+        "<div>" +
+        spot.desc +
+        "</div>" +
+        (spot.url
+          ? '<a class="popup-link" href="' +
+            spot.url +
+            '" target="_blank" rel="noopener noreferrer">Website / more info</a>'
+          : "");
+
+      L.marker(spot.coords, { icon: poiIcon }).addTo(map).bindPopup(popupHtml);
+    });
+  </script>
+</body>
+</html>
